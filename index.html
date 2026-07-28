@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sami Samir Barsi - Interactive CV</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --primary: #2563eb;
+        --primary-dark: #1d4ed8;
+        --accent: #38bdf8;
+        --bg-dark: #0f172a;
+        --card-dark: #1e293b;
+        --text-dark: #f8fafc;
+        --text-muted: #94a3b8;
+    }
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+        background-color: #0b0f19;
+        color: #e2e8f0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        padding: 20px;
+    }
+
+    .cv-card {
+        width: 100%;
+        max-width: 950px;
+        background-color: var(--bg-dark);
+        border-radius: 16px;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        overflow: hidden;
+        border: 1px solid #1e293b;
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* Action Bar */
+    .action-bar {
+        background-color: #162032;
+        padding: 12px 24px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #1e293b;
+    }
+
+    .status-badge {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.85rem;
+        color: #4ade80;
+        font-weight: 500;
+    }
+
+    .pulse {
+        width: 8px;
+        height: 8px;
+        background-color: #4ade80;
+        border-radius: 50%;
+        animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+        0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7); }
+        70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(74, 222, 128, 0); }
+        100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+    }
+
+    .btn {
+        background-color: var(--primary);
+        color: white;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 0.85rem;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .btn:hover { background-color: var(--primary-dark); }
+
+    .btn-secondary {
+        background-color: #334155;
+        color: #f8fafc;
+    }
+
+    .btn-secondary:hover { background-color: #475569; }
+
+    /* Layout */
+    .cv-body {
+        display: grid;
+        grid-template-columns: 280px 1fr;
+        min-height: 650px;
+    }
+
+    .sidebar {
+        background-color: #090d16;
+        padding: 32px 24px;
+        border-right: 1px solid #1e293b;
+    }
+
+    .sidebar-section { margin-bottom: 28px; }
+
+    .sidebar-title {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        color: var(--accent);
+        font-weight: 700;
+        margin-bottom: 12px;
+    }
+
+    .info-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .info-item { font-size: 0.9rem; }
+
+    .info-label {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        display: block;
+    }
+
+    .info-value { color: #f1f5f9; font-weight: 500; }
+
+    .skill-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .pill {
+        background-color: #1e293b;
+        color: #cbd5e1;
+        padding: 6px 10px;
+        border-radius: 6px;
+        font-size: 0.8rem;
+        font-weight: 500;
+        border: 1px solid #334155;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .pill:hover { border-color: var(--accent); color: var(--accent); }
+
+    .main { padding: 36px 36px; }
+
+    .name {
+        font-size: 2.2rem;
+        font-weight: 800;
+        color: #ffffff;
+    }
+
+    .role-title {
+        font-size: 1.1rem;
+        color: var(--accent);
+        font-weight: 600;
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin: 24px 0;
+    }
+
+    .stat-card {
+        background-color: var(--card-dark);
+        border: 1px solid #334155;
+        padding: 14px;
+        border-radius: 10px;
+        text-align: center;
+    }
+
+    .stat-num { font-size: 1.4rem; font-weight: 800; color: var(--accent); }
+    .stat-label { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; }
+
+    /* Interactive Filters */
+    .filter-tabs {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 20px;
+        border-bottom: 1px solid #1e293b;
+        padding-bottom: 12px;
+    }
+
+    .tab-btn {
+        background: none;
+        border: none;
+        color: var(--text-muted);
+        font-size: 0.85rem;
+        font-weight: 600;
+        padding: 6px 12px;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+
+    .tab-btn.active, .tab-btn:hover { background-color: #1e293b; color: #ffffff; }
+    .tab-btn.active { color: var(--accent); }
+
+    /* Accordion */
+    .accordion-item {
+        background-color: var(--card-dark);
+        border: 1px solid #334155;
+        border-radius: 10px;
+        margin-bottom: 14px;
+        overflow: hidden;
+    }
+
+    .accordion-header {
+        padding: 16px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        cursor: pointer;
+    }
+
+    .accordion-header:hover { background-color: #273549; }
+
+    .acc-title { font-size: 1rem; font-weight: 700; color: #f8fafc; }
+    .acc-subtitle { font-size: 0.85rem; color: var(--accent); }
+    .acc-date { font-size: 0.8rem; color: var(--text-muted); }
+
+    .chevron {
+        width: 20px;
+        height: 20px;
+        transition: transform 0.3s ease;
+        fill: var(--text-muted);
+    }
+
+    .accordion-item.open .chevron { transform: rotate(180deg); fill: var(--accent); }
+
+    .accordion-content {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s cubic-bezier(0, 1, 0, 1);
+        padding: 0 20px;
+        background-color: #162032;
+    }
+
+    .accordion-item.open .accordion-content {
+        max-height: 1000px;
+        transition: max-height 0.3s ease-in-out;
+        padding: 16px 20px 20px 20px;
+        border-top: 1px solid #1e293b;
+    }
+
+    ul.acc-bullets { padding-left: 20px; }
+    ul.acc-bullets li { color: #cbd5e1; font-size: 0.88rem; margin-bottom: 8px; line-height: 1.5; }
+
+    @media (max-width: 768px) {
+        .cv-body { grid-template-columns: 1fr; }
+        .stats-grid { grid-template-columns: 1fr; }
+    }
+</style>
+</head>
+<body>
+
+<div class="cv-card">
+    <div class="action-bar">
+        <div class="status-badge">
+            <div class="pulse"></div> Interactive Profile Active
+        </div>
+        <div style="display: flex; gap: 8px;">
+            <button class="btn btn-secondary" onclick="toggleAllAccordions()">⚡ Expand / Collapse</button>
+            <a class="btn" href="https://drive.google.com/file/d/1lNO9ju8HmNDXeN3zhnv12HKBteUBb6ha/view" target="_blank">📄 IELTS PDF</a>
+        </div>
+    </div>
+
+    <div class="cv-body">
+        <div class="sidebar">
+            <div class="sidebar-section">
+                <div class="sidebar-title">Contact Info</div>
+                <div class="info-list">
+                    <div class="info-item"><span class="info-label">Location</span><span class="info-value">Giza, Egypt</span></div>
+                    <div class="info-item"><span class="info-label">Phone</span><span class="info-value">+20 155 329 7855</span></div>
+                    <div class="info-item"><span class="info-label">Email</span><span class="info-value">samibarsi@gmail.com</span></div>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="sidebar-title">Languages</div>
+                <div class="info-list">
+                    <div class="info-item"><span class="info-label">English</span><span class="info-value" style="color: var(--accent);">Native / Band 8.0</span></div>
+                    <div class="info-item"><span class="info-label">Arabic</span><span class="info-value">Native Speaker</span></div>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="sidebar-title">Interactive Skills</div>
+                <div class="skill-pills">
+                    <span class="pill" onclick="highlightSkill('Cold Calling')">Cold Calling</span>
+                    <span class="pill" onclick="highlightSkill('Deal Closing')">Deal Closing</span>
+                    <span class="pill" onclick="highlightSkill('Objections')">Objections</span>
+                    <span class="pill" onclick="highlightSkill('B2B Sales')">B2B Sales</span>
+                    <span class="pill" onclick="highlightSkill('IT Systems')">IT Systems</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="main">
+            <div>
+                <div class="name">Sami Samir Barsi</div>
+                <div class="role-title">Sales & Business Development Specialist</div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card"><div class="stat-num">150+</div><div class="stat-label">Daily Cold Dials</div></div>
+                <div class="stat-card"><div class="stat-num">8.0</div><div class="stat-label">IELTS Band Score</div></div>
+                <div class="stat-card"><div class="stat-num">Full</div><div class="stat-label">Cycle B2B Closing</div></div>
+            </div>
+
+            <div class="filter-tabs">
+                <button class="tab-btn active" onclick="filterCategory('all', this)">All Sections</button>
+                <button class="tab-btn" onclick="filterCategory('exp', this)">Experience</button>
+                <button class="tab-btn" onclick="filterCategory('cert', this)">Certifications</button>
+            </div>
+
+            <div class="accordion-item open cat-all">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <div>
+                        <div class="acc-title">Professional Summary</div>
+                        <div class="acc-subtitle">High-Volume Cold Caller & Solution Seller</div>
+                    </div>
+                    <svg class="chevron" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
+                </div>
+                <div class="accordion-content">
+                    <p style="color: #cbd5e1; font-size: 0.9rem; line-height: 1.6;">
+                        Results-driven Sales & Cold Calling Specialist with proven expertise in high-volume outbound dialing, lead qualification, and full-cycle B2B deal execution. Demonstrated capability of maintaining 120–150 daily dials in booth production sales while managing pitches through to final closing. Holds an <strong>IELTS Band 8.0</strong> certification and an IT background.
+                    </p>
+                </div>
+            </div>
+
+            <div class="accordion-item open cat-all cat-exp">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <div>
+                        <div class="acc-title">Convivial — Sales & BD Representative</div>
+                        <div class="acc-subtitle">"Make A Booth" Division | Nasr City, Egypt</div>
+                    </div>
+                    <svg class="chevron" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
+                </div>
+                <div class="accordion-content">
+                    <ul class="acc-bullets">
+                        <li>Executed high-volume outbound cold calling campaigns (<strong>120–150 dials daily</strong>).</li>
+                        <li>Managed full sales cycles: outreach, discovery, tailored proposal presentation, and closing.</li>
+                        <li>Systematically handled high-level objections and built strong client rapport.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="accordion-item open cat-all cat-cert">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <div>
+                        <div class="acc-title">IELTS Academic / General — Band 8.0</div>
+                        <div class="acc-subtitle">Official C1/C2 Advanced English Proficiency</div>
+                    </div>
+                    <svg class="chevron" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
+                </div>
+                <div class="accordion-content">
+                    <p style="margin-bottom: 12px; font-size: 0.88rem;">Verified official test result available online:</p>
+                    <a href="https://drive.google.com/file/d/1lNO9ju8HmNDXeN3zhnv12HKBteUBb6ha/view" target="_blank" class="btn">🔗 View Certificate Drive File</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    function toggleAccordion(header) {
+        header.parentElement.classList.toggle('open');
+    }
+
+    function toggleAllAccordions() {
+        const items = document.querySelectorAll('.accordion-item');
+        const allOpen = Array.from(items).every(i => i.classList.contains('open'));
+        items.forEach(i => i.classList.toggle('open', !allOpen));
+    }
+
+    function filterCategory(category, btn) {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        document.querySelectorAll('.accordion-item').forEach(item => {
+            if (category === 'all') item.style.display = 'block';
+            else if (category === 'exp') item.style.display = item.classList.contains('cat-exp') ? 'block' : 'none';
+            else if (category === 'cert') item.style.display = item.classList.contains('cat-cert') ? 'block' : 'none';
+        });
+    }
+
+    function highlightSkill(skill) {
+        alert('Skill Selected: ' + skill + '\nSami possesses high proficiency in ' + skill + '.');
+    }
+</script>
+
+</body>
+</html>
